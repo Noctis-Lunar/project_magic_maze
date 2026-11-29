@@ -1,7 +1,10 @@
 extends Node2D
 
-var folder_path = "res://tiles/"
-var tile_deck = folder_contents(folder_path)
+var folder_main = "res://tiles/main/"
+var folder_exits = "res://tiles/exits/"
+var folder_artifacts = "res://tiles/artifacts/"
+
+var tile_deck = folder_contents(folder_main)
 var cards: Dictionary[Vector2i, Dictionary] = {}
 var curr_cords := Vector2i.ZERO
 var curr_card: Node2D
@@ -42,12 +45,24 @@ func folder_contents(path):
 	return scene_loads
 
 func start():
+	randomize()
 	curr_cords = Vector2i.ZERO
 	cards = {}
-	tile_deck = folder_contents(folder_path)
+	
+	# load in tile data
+	tile_deck = folder_contents(folder_main)
+	
+	# pick random exit and artifact tile
+	var exits_deck = folder_contents(folder_exits)
+	var artifacts_deck = folder_contents(folder_artifacts)
+	var exit_tile = exits_deck.pick_random()
+	var artifact_tile = artifacts_deck.pick_random()
+	tile_deck.append(exit_tile)
+	tile_deck.append(artifact_tile)
+	
+	# play first card and shuffle the deck
 	play_card(curr_cords)
 	load_card(curr_cords, Vector2i.ZERO)
-	randomize()
 	tile_deck.shuffle()
 
 ### CARD PLAYING ###

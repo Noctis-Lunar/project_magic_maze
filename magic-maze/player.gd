@@ -85,6 +85,7 @@ func check_item() -> void:
 	var artifact = $CheckArtifact.get_overlapping_areas()
 	if artifact.is_empty():
 		return
+	print("found item")
 	main.item_interact(artifact[0].id)
 
 # make the player only rotate to face the input direction, in case of guard collision

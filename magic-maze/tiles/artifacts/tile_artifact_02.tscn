@@ -1,0 +1,53 @@
+[gd_scene format=4 uid="uid://dtx5rfi226blb"]
+
+[ext_resource type="PackedScene" uid="uid://v4xkhs7sxdyu" path="res://template_scenes/tile_base.tscn" id="1_b0hfc"]
+[ext_resource type="Script" uid="uid://ck0pyh3r7y4g3" path="res://tiles/exit_down.gd" id="2_as7cc"]
+[ext_resource type="PackedScene" uid="uid://hfi3o3sfcdr8" path="res://items/artifact.tscn" id="2_mofcs"]
+[ext_resource type="Script" uid="uid://c13agbdqdrvo8" path="res://tiles/exit_right.gd" id="3_mofcs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j7353"]
+size = Vector2(128, 128)
+
+[node name="Tile_Artifact_02" unique_id=1654189003 instance=ExtResource("1_b0hfc")]
+
+[node name="Base" parent="." index="0" unique_id=1760516155]
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAAABAAAAAQABAAAAAAACAAAAAQABAAAAAAADAAAAAQACAAAAAAADAAEAAQACAAEAAAACAAEAAQABAAEAAAABAAEAAQABAAEAAAAAAAEAAQAAAAEAAAAAAAIAAQAAAAEAAAABAAIAAQABAAEAAAACAAIAAQABAAEAAAADAAIAAwACAAAAAFADAAMAAQACAAIAAAACAAMAAQABAAIAAAABAAMAAwACAAAAADAAAAMAAQAAAAIAAAA=")
+
+[node name="Walls" parent="." index="1" unique_id=1655319547]
+tile_map_data = PackedByteArray("AAAAAAMAAAAAAAEAAAAAAAAAAAAAAAEAAAABAAAAAAAAAAEAAAADAAAAAAAAAAEAAAACAAIAAAAAAAEAAAACAAMAAAAAAAEAAAAAAAIAAAAAAAAAAFA=")
+
+[node name="Corners" parent="." index="2" unique_id=1524830966]
+tile_map_data = PackedByteArray("AAAAAAIAAAABAAEAADACAAAAAAABAAEAAAADAAEAAAABAAAAAFAAAAEAAAABAAAAAAADAAMAAAABAAEAADA=")
+
+[node name="spawn_point" parent="." index="3" unique_id=938332707]
+position = Vector2(192, 448)
+
+[node name="Artifact" parent="." index="4" unique_id=1993084243 groups=["items"] instance=ExtResource("2_mofcs")]
+position = Vector2(64, 320)
+id = "artifact_02"
+
+[node name="exit_down" type="Area2D" parent="." index="5" unique_id=305024216]
+position = Vector2(192, 192)
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("2_as7cc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="exit_down" index="0" unique_id=937409080]
+position = Vector2(0, 384)
+shape = SubResource("RectangleShape2D_j7353")
+
+[node name="entry_point" type="Marker2D" parent="exit_down" index="1" unique_id=1102254686]
+position = Vector2(0, 256)
+
+[node name="exit_right" type="Area2D" parent="." index="6" unique_id=817180300]
+position = Vector2(192, 192)
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("3_mofcs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="exit_right" index="0" unique_id=1976468005]
+position = Vector2(384, 128)
+shape = SubResource("RectangleShape2D_j7353")
+
+[node name="entry_point" type="Marker2D" parent="exit_right" index="1" unique_id=1975481183]
+position = Vector2(256, 128)

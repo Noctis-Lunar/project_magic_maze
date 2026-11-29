@@ -1,0 +1,65 @@
+[gd_scene format=4 uid="uid://ctksmmoccb3cd"]
+
+[ext_resource type="PackedScene" uid="uid://v4xkhs7sxdyu" path="res://template_scenes/tile_base.tscn" id="1_msni0"]
+[ext_resource type="Script" uid="uid://c13agbdqdrvo8" path="res://tiles/exit_right.gd" id="2_hqqhq"]
+[ext_resource type="Script" uid="uid://dmc26waay3l3h" path="res://tiles/exit_up.gd" id="3_o6quu"]
+[ext_resource type="Script" uid="uid://ck0pyh3r7y4g3" path="res://tiles/exit_down.gd" id="4_sounv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dcmre"]
+size = Vector2(128, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kjjld"]
+size = Vector2(128, 128)
+
+[node name="Tile_Exit_04" unique_id=1654189003 instance=ExtResource("1_msni0")]
+
+[node name="Base" parent="." index="0" unique_id=1760516155]
+tile_map_data = PackedByteArray("AAAAAAAAAwAFAAEAAAABAAAAAQABAAAAAAACAAAAAwACAAAAAAADAAAAAQACAAAAAAADAAEAAQACAAEAAAACAAEAAQABAAEAAAABAAEAAQABAAEAAAAAAAEAAQAAAAEAAAAAAAIAAQAAAAEAAAABAAIAAQABAAEAAAACAAIAAQABAAEAAAADAAIAAQACAAEAAAADAAMAAQACAAIAAAACAAMAAQABAAIAAAABAAMAAwACAAAAADAAAAMAAQAAAAIAAAA=")
+
+[node name="Walls" parent="." index="1" unique_id=1655319547]
+tile_map_data = PackedByteArray("AAABAAEAAAAAAAEAAAACAAEAAAAAAAAAAAADAAIAAAAAAAEAAAADAAMAAAAAAAEAAAAAAAEAAAAAAAAAAAAAAAMAAAAAAAAAAAACAAMAAAAAAAAAAAA=")
+
+[node name="Corners" parent="." index="2" unique_id=1524830966]
+tile_map_data = PackedByteArray("AAAAAAMAAAABAAAAAAACAAMAAAABAAEAAFACAAIAAAABAAAAADAAAAIAAAABAAAAAGAAAAEAAAABAAEAAAACAAEAAAABAAAAAAADAAEAAAABAAAAADAAAAAAAAABAAAAAGA=")
+
+[node name="Overlay" parent="." index="3" unique_id=992221151]
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAGA=")
+
+[node name="spawn_point" parent="." index="4" unique_id=938332707]
+position = Vector2(192, 448)
+
+[node name="final_exit" type="Area2D" parent="." index="5" unique_id=66883879]
+position = Vector2(192, 192)
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("2_hqqhq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="final_exit" index="0" unique_id=542033242]
+position = Vector2(-128, -256)
+shape = SubResource("RectangleShape2D_dcmre")
+
+[node name="exit_up" type="Area2D" parent="." index="6" unique_id=1022701316]
+position = Vector2(192, 192)
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("3_o6quu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="exit_up" index="0" unique_id=782796558]
+position = Vector2(128, -256)
+shape = SubResource("RectangleShape2D_kjjld")
+
+[node name="entry_point" type="Marker2D" parent="exit_up" index="1" unique_id=135971368]
+position = Vector2(128, -128)
+
+[node name="exit_down" type="Area2D" parent="." index="7" unique_id=123053503]
+position = Vector2(192, 192)
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("4_sounv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="exit_down" index="0" unique_id=996417645]
+position = Vector2(0, 384)
+shape = SubResource("RectangleShape2D_kjjld")
+
+[node name="entry_point" type="Marker2D" parent="exit_down" index="1" unique_id=663147281]
+position = Vector2(0, 256)

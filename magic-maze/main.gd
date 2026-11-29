@@ -10,7 +10,7 @@ var escape := false
 var artifact_aquired := false
 var game_running := false
 
-var artifact_id = "artifact_01"
+var artifact_ids := ["01", "02", "02", "02"]
 
 @onready var hud: CanvasLayer = get_tree().get_first_node_in_group("hud")
 @onready var start_screen: TextureRect = hud.get_node("start_screen")
@@ -45,9 +45,11 @@ func escape_maze() -> void:
 func item_interact(id) -> void:
 	# play fun sound effect here
 	print("encountered item")
-	if id == artifact_id:
-		artifact_aquired = true
-		allarm()
+	for art_id in artifact_ids:
+		if id == ("artifact_"+art_id):
+			artifact_aquired = true
+			allarm()
+			break
 	$Map.item_interact(id)
 
 ### TIMERS VISIBLE TO PLAYER ###
