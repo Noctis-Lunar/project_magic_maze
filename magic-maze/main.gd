@@ -10,7 +10,7 @@ var escape := false
 var artifact_aquired := false
 var game_running := false
 
-var artifact_ids := ["01", "02", "02", "02"]
+var artifact_ids := ["01", "02", "03", "04"]
 
 @onready var hud: CanvasLayer = get_tree().get_first_node_in_group("hud")
 @onready var start_screen: TextureRect = hud.get_node("start_screen")
@@ -47,6 +47,7 @@ func item_interact(id) -> void:
 	print("encountered item")
 	for art_id in artifact_ids:
 		if id == ("artifact_"+art_id):
+			print("artifact found")
 			artifact_aquired = true
 			allarm()
 			break

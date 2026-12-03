@@ -2,8 +2,15 @@
 
 [ext_resource type="PackedScene" uid="uid://v4xkhs7sxdyu" path="res://template_scenes/tile_base.tscn" id="1_msni0"]
 [ext_resource type="Script" uid="uid://c13agbdqdrvo8" path="res://tiles/exit_right.gd" id="2_hqqhq"]
+[ext_resource type="PackedScene" uid="uid://d05jw6sr0hrle" path="res://guard.tscn" id="2_sounv"]
 [ext_resource type="Script" uid="uid://dmc26waay3l3h" path="res://tiles/exit_up.gd" id="3_o6quu"]
 [ext_resource type="Script" uid="uid://ck0pyh3r7y4g3" path="res://tiles/exit_down.gd" id="4_sounv"]
+
+[sub_resource type="Curve2D" id="Curve2D_kjjld"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 0, 0, 0, 0, 0, 256, 0)
+}
+point_count = 3
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dcmre"]
 size = Vector2(128, 128)
@@ -28,7 +35,13 @@ tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAGA=")
 [node name="spawn_point" parent="." index="4" unique_id=938332707]
 position = Vector2(192, 448)
 
-[node name="final_exit" type="Area2D" parent="." index="5" unique_id=66883879]
+[node name="guard_path" type="Path2D" parent="." index="5" unique_id=1924404921]
+position = Vector2(64, 320)
+curve = SubResource("Curve2D_kjjld")
+
+[node name="Guard" parent="guard_path" index="0" unique_id=1651533307 instance=ExtResource("2_sounv")]
+
+[node name="final_exit" type="Area2D" parent="." index="6" unique_id=66883879]
 position = Vector2(192, 192)
 collision_layer = 16
 collision_mask = 16
@@ -38,7 +51,7 @@ script = ExtResource("2_hqqhq")
 position = Vector2(-128, -256)
 shape = SubResource("RectangleShape2D_dcmre")
 
-[node name="exit_up" type="Area2D" parent="." index="6" unique_id=1022701316]
+[node name="exit_up" type="Area2D" parent="." index="7" unique_id=1022701316]
 position = Vector2(192, 192)
 collision_layer = 16
 collision_mask = 16
@@ -51,7 +64,7 @@ shape = SubResource("RectangleShape2D_kjjld")
 [node name="entry_point" type="Marker2D" parent="exit_up" index="1" unique_id=135971368]
 position = Vector2(128, -128)
 
-[node name="exit_down" type="Area2D" parent="." index="7" unique_id=123053503]
+[node name="exit_down" type="Area2D" parent="." index="8" unique_id=123053503]
 position = Vector2(192, 192)
 collision_layer = 16
 collision_mask = 16

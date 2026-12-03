@@ -4,7 +4,14 @@
 [ext_resource type="Script" uid="uid://ck0pyh3r7y4g3" path="res://tiles/exit_down.gd" id="2_i28ju"]
 [ext_resource type="PackedScene" uid="uid://hfi3o3sfcdr8" path="res://items/artifact.tscn" id="2_k5y5i"]
 [ext_resource type="Script" uid="uid://c25v0nvp7ptos" path="res://tiles/exit_left.gd" id="3_k5y5i"]
+[ext_resource type="PackedScene" uid="uid://d05jw6sr0hrle" path="res://guard.tscn" id="3_o8asb"]
 [ext_resource type="Script" uid="uid://c13agbdqdrvo8" path="res://tiles/exit_right.gd" id="4_o8asb"]
+
+[sub_resource type="Curve2D" id="Curve2D_hqy6b"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 0, 0, 0, 0, 0, 256, 0, 0, 0, 0, 0, 256, 128)
+}
+point_count = 4
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hqy6b"]
 size = Vector2(128, 128)
@@ -20,48 +27,54 @@ tile_map_data = PackedByteArray("AAAAAAIAAAAAAAEAAAABAAIAAAAAAAEAAAACAAIAAAAAAAE
 [node name="Corners" parent="." index="2" unique_id=1524830966]
 tile_map_data = PackedByteArray("AAAAAAMAAAABAAEAAGACAAEAAAABAAEAADAAAAEAAAABAAAAADA=")
 
-[node name="Artifact" parent="." index="4" unique_id=1993084243 groups=["items"] instance=ExtResource("2_k5y5i")]
+[node name="spawn_point" parent="." index="4" unique_id=938332707]
+position = Vector2(192, 448)
+
+[node name="Artifact" parent="." index="5" unique_id=1993084243 groups=["items"] instance=ExtResource("2_k5y5i")]
 position = Vector2(64, 448)
 id = "artifact_03"
 
-[node name="exit_down" type="Area2D" parent="." index="5" unique_id=1973169862]
+[node name="guard_path" type="Path2D" parent="." index="6" unique_id=1804192989]
+position = Vector2(192, 64)
+curve = SubResource("Curve2D_hqy6b")
+
+[node name="Guard" parent="guard_path" index="0" unique_id=1651533307 instance=ExtResource("3_o8asb")]
+
+[node name="exit_down" type="Area2D" parent="." index="7" unique_id=1617487533]
 position = Vector2(192, 192)
 collision_layer = 16
 collision_mask = 16
 script = ExtResource("2_i28ju")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="exit_down" index="0" unique_id=548669399]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="exit_down" index="0" unique_id=1623396823]
 position = Vector2(0, 384)
 shape = SubResource("RectangleShape2D_hqy6b")
 
-[node name="entry_point" type="Marker2D" parent="exit_down" index="1" unique_id=624324332]
+[node name="entry_point" type="Marker2D" parent="exit_down" index="1" unique_id=1666799445]
 position = Vector2(0, 256)
 
-[node name="exit_left" type="Area2D" parent="." index="6" unique_id=1321728537]
+[node name="exit_left" type="Area2D" parent="." index="8" unique_id=196136868]
 position = Vector2(192, 192)
 collision_layer = 16
 collision_mask = 16
 script = ExtResource("3_k5y5i")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="exit_left" index="0" unique_id=2030098493]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="exit_left" index="0" unique_id=176827962]
 position = Vector2(-256, 0)
 shape = SubResource("RectangleShape2D_hqy6b")
 
-[node name="entry_point" type="Marker2D" parent="exit_left" index="1" unique_id=1289800789]
+[node name="entry_point" type="Marker2D" parent="exit_left" index="1" unique_id=1506270761]
 position = Vector2(-128, 0)
 
-[node name="exit_right" type="Area2D" parent="." index="7" unique_id=370904389]
+[node name="exit_right" type="Area2D" parent="." index="9" unique_id=1328945462]
 position = Vector2(192, 192)
 collision_layer = 16
 collision_mask = 16
 script = ExtResource("4_o8asb")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="exit_right" index="0" unique_id=1374041631]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="exit_right" index="0" unique_id=301197912]
 position = Vector2(384, 128)
 shape = SubResource("RectangleShape2D_hqy6b")
 
-[node name="entry_point" type="Marker2D" parent="exit_right" index="1" unique_id=1345483213]
+[node name="entry_point" type="Marker2D" parent="exit_right" index="1" unique_id=173242089]
 position = Vector2(256, 128)
-
-[node name="spawn_point" parent="." index="8" unique_id=938332707]
-position = Vector2(192, 448)

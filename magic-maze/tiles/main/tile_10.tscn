@@ -1,8 +1,15 @@
 [gd_scene format=4 uid="uid://cj1upribvq4ge"]
 
 [ext_resource type="PackedScene" uid="uid://v4xkhs7sxdyu" path="res://template_scenes/tile_base.tscn" id="1_7e314"]
+[ext_resource type="PackedScene" uid="uid://d05jw6sr0hrle" path="res://guard.tscn" id="2_ho0qj"]
 [ext_resource type="Script" uid="uid://ck0pyh3r7y4g3" path="res://tiles/exit_down.gd" id="2_phh83"]
 [ext_resource type="Script" uid="uid://c25v0nvp7ptos" path="res://tiles/exit_left.gd" id="3_ho0qj"]
+
+[sub_resource type="Curve2D" id="Curve2D_1un8p"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 128, 0, 0, 0, 0, 128, 128, 0, 0, 0, 0, 128, 0)
+}
+point_count = 4
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ac3b"]
 size = Vector2(128, 128)
@@ -21,7 +28,13 @@ tile_map_data = PackedByteArray("AAACAAAAAAABAAEAAAADAAIAAAABAAEAAFABAAEAAAABAAA
 [node name="spawn_point" parent="." index="4" unique_id=938332707]
 position = Vector2(192, 448)
 
-[node name="exit_down" type="Area2D" parent="." index="5" unique_id=758071037]
+[node name="guard_path" type="Path2D" parent="." index="5" unique_id=409492256]
+position = Vector2(192, 192)
+curve = SubResource("Curve2D_1un8p")
+
+[node name="Guard" parent="guard_path" index="0" unique_id=1651533307 instance=ExtResource("2_ho0qj")]
+
+[node name="exit_down" type="Area2D" parent="." index="6" unique_id=758071037]
 position = Vector2(192, 192)
 collision_layer = 16
 collision_mask = 16
@@ -34,7 +47,7 @@ shape = SubResource("RectangleShape2D_8ac3b")
 [node name="entry_point" type="Marker2D" parent="exit_down" index="1" unique_id=1306436716]
 position = Vector2(0, 256)
 
-[node name="exit_left" type="Area2D" parent="." index="6" unique_id=1453474504]
+[node name="exit_left" type="Area2D" parent="." index="7" unique_id=1453474504]
 position = Vector2(192, 192)
 collision_layer = 16
 collision_mask = 16

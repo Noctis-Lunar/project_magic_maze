@@ -2,8 +2,15 @@
 
 [ext_resource type="PackedScene" uid="uid://v4xkhs7sxdyu" path="res://template_scenes/tile_base.tscn" id="1_w0ecr"]
 [ext_resource type="Script" uid="uid://dmc26waay3l3h" path="res://tiles/exit_up.gd" id="2_2yymx"]
+[ext_resource type="PackedScene" uid="uid://d05jw6sr0hrle" path="res://guard.tscn" id="2_sujqe"]
 [ext_resource type="Script" uid="uid://c25v0nvp7ptos" path="res://tiles/exit_left.gd" id="3_hml1f"]
 [ext_resource type="Script" uid="uid://ck0pyh3r7y4g3" path="res://tiles/exit_down.gd" id="3_sujqe"]
+
+[sub_resource type="Curve2D" id="Curve2D_hei68"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -128, 0, 0, 0, 0, 0, -256, 0, 0, 0, 0, 0, -256, 128, 0, 0, 0, 0, -256, 256, 0, 0, 0, 0, -128, 256, 0, 0, 0, 0, -128, 384, 0, 0, 0, 0, -256, 384, 0, 0, 0, 0, -384, 384)
+}
+point_count = 9
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sujqe"]
 size = Vector2(128, 128)
@@ -28,7 +35,13 @@ tile_map_data = PackedByteArray("AAADAAIAAAABAAEAAFAAAAMAAAABAAAAAAACAAMAAAABAAA
 [node name="spawn_point" parent="." index="4" unique_id=938332707]
 position = Vector2(192, 448)
 
-[node name="exit_up" type="Area2D" parent="." index="5" unique_id=1995690779]
+[node name="guard_path" type="Path2D" parent="." index="5" unique_id=2122733103]
+position = Vector2(448, 64)
+curve = SubResource("Curve2D_hei68")
+
+[node name="Guard" parent="guard_path" index="0" unique_id=1651533307 instance=ExtResource("2_sujqe")]
+
+[node name="exit_up" type="Area2D" parent="." index="6" unique_id=1995690779]
 position = Vector2(192, 192)
 collision_layer = 16
 collision_mask = 16
@@ -41,7 +54,7 @@ shape = SubResource("RectangleShape2D_sujqe")
 [node name="entry_point" type="Marker2D" parent="exit_up" index="1" unique_id=141039373]
 position = Vector2(128, -128)
 
-[node name="exit_down" type="Area2D" parent="." index="6" unique_id=1840760682]
+[node name="exit_down" type="Area2D" parent="." index="7" unique_id=1840760682]
 position = Vector2(192, 192)
 collision_layer = 16
 collision_mask = 16
@@ -54,7 +67,7 @@ shape = SubResource("RectangleShape2D_2tkmt")
 [node name="entry_point" type="Marker2D" parent="exit_down" index="1" unique_id=694048644]
 position = Vector2(0, 256)
 
-[node name="exit_left" type="Area2D" parent="." index="7" unique_id=812030302]
+[node name="exit_left" type="Area2D" parent="." index="8" unique_id=812030302]
 position = Vector2(192, 192)
 collision_layer = 16
 collision_mask = 16

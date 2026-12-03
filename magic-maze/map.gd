@@ -188,9 +188,11 @@ func check_exits():
 
 # move guard to next spot on path
 func move_guard():
-	if curr_card.guard:
-		curr_card.guard.move()
-		if curr_card.guard.spot_player():
+	var guard = curr_card.guard
+	if guard:
+		guard.move()
+		await get_tree().physics_frame
+		if is_instance_valid(guard) and guard.spot_player():
 			print("map: player spotted")
 			player_spotted.emit()
 

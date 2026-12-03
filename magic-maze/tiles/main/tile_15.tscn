@@ -2,8 +2,15 @@
 
 [ext_resource type="PackedScene" uid="uid://v4xkhs7sxdyu" path="res://template_scenes/tile_base.tscn" id="1_i51rf"]
 [ext_resource type="Script" uid="uid://ck0pyh3r7y4g3" path="res://tiles/exit_down.gd" id="2_4ws8d"]
+[ext_resource type="PackedScene" uid="uid://d05jw6sr0hrle" path="res://guard.tscn" id="2_flahy"]
 [ext_resource type="Script" uid="uid://c25v0nvp7ptos" path="res://tiles/exit_left.gd" id="3_flahy"]
 [ext_resource type="Script" uid="uid://c13agbdqdrvo8" path="res://tiles/exit_right.gd" id="4_hgf0c"]
+
+[sub_resource type="Curve2D" id="Curve2D_hgf0c"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -128, 0, 0, 0, 0, 0, -256, 0, 0, 0, 0, 0, -256, 128, 0, 0, 0, 0, -256, 256, 0, 0, 0, 0, -128, 256)
+}
+point_count = 6
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qq84t"]
 size = Vector2(128, 128)
@@ -22,7 +29,13 @@ tile_map_data = PackedByteArray("AAAAAAIAAAABAAEAADACAAIAAAABAAAAAFADAAIAAAABAAA
 [node name="spawn_point" parent="." index="4" unique_id=938332707]
 position = Vector2(192, 448)
 
-[node name="exit_down" type="Area2D" parent="." index="5" unique_id=1210139784]
+[node name="guard_path" type="Path2D" parent="." index="5" unique_id=1797864083]
+position = Vector2(448, 64)
+curve = SubResource("Curve2D_hgf0c")
+
+[node name="Guard" parent="guard_path" index="0" unique_id=1651533307 instance=ExtResource("2_flahy")]
+
+[node name="exit_down" type="Area2D" parent="." index="6" unique_id=1210139784]
 position = Vector2(192, 192)
 collision_layer = 16
 collision_mask = 16
@@ -35,7 +48,7 @@ shape = SubResource("RectangleShape2D_qq84t")
 [node name="entry_point" type="Marker2D" parent="exit_down" index="1" unique_id=223653336]
 position = Vector2(0, 256)
 
-[node name="exit_left" type="Area2D" parent="." index="6" unique_id=1208561523]
+[node name="exit_left" type="Area2D" parent="." index="7" unique_id=1208561523]
 position = Vector2(192, 192)
 collision_layer = 16
 collision_mask = 16
@@ -48,7 +61,7 @@ shape = SubResource("RectangleShape2D_qq84t")
 [node name="entry_point" type="Marker2D" parent="exit_left" index="1" unique_id=1729177505]
 position = Vector2(-128, 0)
 
-[node name="exit_right" type="Area2D" parent="." index="7" unique_id=189270797]
+[node name="exit_right" type="Area2D" parent="." index="8" unique_id=189270797]
 position = Vector2(192, 192)
 collision_layer = 16
 collision_mask = 16
