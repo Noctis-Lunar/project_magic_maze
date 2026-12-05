@@ -12,7 +12,7 @@ var game_running := false
 
 var artifact_ids := ["01", "02", "03", "04"]
 
-@onready var hud: CanvasLayer = get_tree().get_first_node_in_group("hud")
+@onready var hud = get_tree().get_first_node_in_group("hud")
 @onready var start_screen: TextureRect = hud.get_node("start_screen")
 
 # Called when the node enters the scene tree for the first time.
@@ -25,6 +25,8 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if game_running:
 		timer_update()
+		if Input.is_action_just_pressed("toggle_minimap"):
+			minimap_toggle()
 
 ### PLAYER INITIATED ACTIONS ###
 
@@ -52,6 +54,11 @@ func item_interact(id) -> void:
 			allarm()
 			break
 	$Map.item_interact(id)
+
+func minimap_toggle() -> void:
+	var minimap = hud.get_node("MiniMap")
+	if minimap:
+		minimap.visible = not minimap.visible
 
 ### TIMERS VISIBLE TO PLAYER ###
 
@@ -109,6 +116,7 @@ func _on_start_button_pressed() -> void:
 	start_screen.hide()
 	hud.get_node("allert_bar").visible = true
 	$allert_timer.start()
+	hud.get_node("MiniMap").visible = false
 	
 # Hide whichever message was displayed
 func _on_display_timer_timeout() -> void:

@@ -11,6 +11,8 @@ var curr_card: Node2D
 var cardinal_directions := {Vector2i.UP: "up", Vector2i.DOWN: "down", Vector2i.LEFT: "left", Vector2i.RIGHT: "right"}
 var switches: Dictionary[String, bool] = {}
 
+@onready var hud = get_tree().get_first_node_in_group("hud")
+
 signal player_spotted
 
 ### SETUP ###
@@ -115,6 +117,9 @@ func load_card(cords, input_dir):
 	# update guards next position
 	if curr_card.guard:
 		curr_card.guard.calc_next()
+		
+	# update minimap
+	hud.get_node("MiniMap").update(curr_cords)
 
 
 ### PLAYER MOVEMENT THROUGH MAP ###

@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c088m50jydg71"]
+
+[node name="MiniMapTile" type="ColorRect" unique_id=292651513]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -608.0
+offset_top = -356.0
+offset_right = -544.0
+offset_bottom = -292.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="center" type="Marker2D" parent="." unique_id=1902692363]
+position = Vector2(32, 32)
