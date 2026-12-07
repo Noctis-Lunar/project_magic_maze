@@ -10,7 +10,7 @@ size = Vector2(64, 72)
 rotates = false
 script = ExtResource("1_30cdx")
 
-[node name="temp_move_timer" type="Timer" parent="." unique_id=859542792]
+[node name="move_timer" type="Timer" parent="." unique_id=859542792]
 wait_time = 2.0
 autostart = true
 
@@ -30,4 +30,4 @@ position = Vector2(0, -50)
 target_position = Vector2(0, -50)
 collide_with_areas = true
 
-[connection signal="timeout" from="temp_move_timer" to="." method="_on_temp_move_timer_timeout"]
+[connection signal="timeout" from="move_timer" to="." method="_on_move_timer_timeout"]

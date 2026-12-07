@@ -116,6 +116,7 @@ func load_card(cords, input_dir):
 	
 	# update guards next position
 	if curr_card.guard:
+		curr_card.guard.guard_moved.connect(_on_guard_moved)
 		curr_card.guard.calc_next()
 		
 	# update minimap
@@ -192,10 +193,9 @@ func check_exits():
 ### GUARD INTERACTIONS ###
 
 # move guard to next spot on path
-func move_guard():
+func _on_guard_moved():
 	var guard = curr_card.guard
 	if guard:
-		guard.move()
 		await get_tree().physics_frame
 		if is_instance_valid(guard) and guard.spot_player():
 			print("map: player spotted")
@@ -210,6 +210,8 @@ func check_guard(player_next, player_old) -> bool:
 			guard.set_move_to_rotate()
 		elif (guard.next_pos == player_old) and (guard.global_position == player_next):
 			guard.set_move_to_rotate()
+			return true
+		if (guard.global_position == player_next):
 			return true
 	return false
 

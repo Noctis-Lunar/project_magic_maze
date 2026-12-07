@@ -35,7 +35,7 @@ func _physics_process(_delta: float) -> void:
 	# execute
 	if input_dir:
 		move()
-		map.move_guard()
+		#map.move_guard()
 		check_item()
 
 func spawn():

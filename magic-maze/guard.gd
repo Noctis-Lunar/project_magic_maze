@@ -10,6 +10,8 @@ var old_pos := Vector2(0,0)
 var path: Path2D = null
 var player_on_path := false
 
+signal guard_moved
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	snap()
@@ -118,5 +120,7 @@ func spot_player() -> bool:
 		return true
 	return false
 
-func _on_temp_move_timer_timeout() -> void:
-	pass # Replace with function body.
+func _on_move_timer_timeout() -> void:
+	move()
+	guard_moved.emit()
+	
