@@ -12,6 +12,7 @@ var cardinal_directions := {Vector2i.UP: "up", Vector2i.DOWN: "down", Vector2i.L
 var switches: Dictionary[String, bool] = {}
 
 @onready var hud = get_tree().get_first_node_in_group("hud")
+@onready var player = get_parent().get_node("Player")
 
 signal player_spotted
 
@@ -46,7 +47,7 @@ func folder_contents(path):
 	
 	return scene_loads
 
-func start():
+func start(settings):
 	randomize()
 	curr_cords = Vector2i.ZERO
 	cards = {}
@@ -117,6 +118,7 @@ func load_card(cords, input_dir):
 	# update guards next position
 	if curr_card.guard:
 		curr_card.guard.guard_moved.connect(_on_guard_moved)
+		curr_card.guard.guard_attempt_move.connect(_on_guard_attempt_move)
 		curr_card.guard.calc_next()
 		
 	# update minimap
@@ -169,7 +171,7 @@ func rotate_card(card, input_dir) -> void:
 	# Align card with screen
 	var offsets := [Vector2i(0, 0), Vector2i(512, 0), Vector2i(512, 512), Vector2i(0, 512)]
 	$curr_card.global_position = offsets[card["rotation"]]
-	
+
 
 ### STATES OF CARDS ###
 
@@ -190,6 +192,7 @@ func check_exits():
 				else:
 					curr_card.block_exit(exit)
 
+
 ### GUARD INTERACTIONS ###
 
 # move guard to next spot on path
@@ -202,18 +205,17 @@ func _on_guard_moved():
 			player_spotted.emit()
 
 # check if player and guard were going to collide (swap tiles or go onto same tile) and stop movement of guard (and player)
-func check_guard(player_next, player_old) -> bool:
+func check_guard(player_next) -> bool:
 	var guard = curr_card.guard
-	if guard:
-		print("guard now ", guard.global_position.round(), " next ", guard.next_pos, " | player old ", player_old, " next ", player_next)
-		if guard.next_pos == player_next:
-			guard.set_move_to_rotate()
-		elif (guard.next_pos == player_old) and (guard.global_position == player_next):
-			guard.set_move_to_rotate()
-			return true
-		if (guard.global_position == player_next):
-			return true
+	if guard and player:
+			return (player_next == guard.global_position)
 	return false
+
+func _on_guard_attempt_move() -> void:
+	var guard = curr_card.guard
+	if guard and player:
+		guard.player_on_path = (guard.next_pos == player.global_position)
+	pass
 
 ### ITEM INTERACTIONS ###
 

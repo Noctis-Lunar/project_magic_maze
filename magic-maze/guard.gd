@@ -11,6 +11,7 @@ var path: Path2D = null
 var player_on_path := false
 
 signal guard_moved
+signal guard_attempt_move
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -121,6 +122,7 @@ func spot_player() -> bool:
 	return false
 
 func _on_move_timer_timeout() -> void:
+	guard_attempt_move.emit()
 	move()
 	guard_moved.emit()
 	

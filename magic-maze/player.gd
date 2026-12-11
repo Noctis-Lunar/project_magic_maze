@@ -20,16 +20,12 @@ func _physics_process(_delta: float) -> void:
 	# get 4 directional movement
 	if !player_pos_tween or !player_pos_tween.is_running():
 		if Input.is_action_just_pressed("ui_up") and !$up.is_colliding():
-			print("up")
 			input_dir = Vector2i(0,-1)
 		elif Input.is_action_just_pressed("ui_down") and !$down.is_colliding():
-			print("down")
 			input_dir = Vector2i(0,1)
 		elif Input.is_action_just_pressed("ui_left") and !$left.is_colliding():
-			print("left")
 			input_dir = Vector2i(-1,0)
 		elif Input.is_action_just_pressed("ui_right") and !$right.is_colliding():
-			print("right")
 			input_dir = Vector2i(1,0)
 	
 	# execute
@@ -48,7 +44,7 @@ func move():
 	# check for future guard collision:
 	var old_pos := global_position
 	var next_pos := global_position + Vector2(input_dir * tile_size)
-	if map.check_guard(next_pos, old_pos):
+	if map.check_guard(next_pos):
 		no_move()
 		return
 	

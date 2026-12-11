@@ -2,7 +2,7 @@ extends Node2D
 
 const spot_penalty := 5
 const alrt_speed := 1
-const alrt_max := 50
+const alrt_max := 10
 const escape_time := 120
 
 var guard_allertness := 0
@@ -11,6 +11,13 @@ var artifact_aquired := false
 var game_running := false
 
 var artifact_ids := ["01", "02", "03", "04"]
+var settings : Dictionary = {"Difficulty": 1, "MiniMap": true, "Cards": 100, "DeadEnds": 100, "Allert": 120, "Escape": 120}
+var dificulties : Dictionary[int, Dictionary] = {
+	1: {"MiniMap": true, "Cards": 50, "DeadEnds": 25, "Allert": 120, "Escape": 120},
+	2: {"MiniMap": true, "Cards": 75, "DeadEnds": 50, "Allert": 120, "Escape": 120},
+	3: {"MiniMap": true, "Cards": 100, "DeadEnds": 100, "Allert": 120, "Escape": 120},
+	4: {"MiniMap": false, "Cards": 100, "DeadEnds": 100, "Allert": 120, "Escape": 120}
+	}
 
 @onready var hud = get_tree().get_first_node_in_group("hud")
 @onready var start_screen: TextureRect = hud.get_node("start_screen")
@@ -97,6 +104,7 @@ func exit_game() -> void:
 	timer_settings()
 	game_running = false
 	artifact_aquired = false
+	escape = false
 	guard_allertness = 0
 	hud.get_node("allert_bar").value = 0
 	
@@ -111,7 +119,7 @@ func exit_game() -> void:
 func _on_start_button_pressed() -> void:
 	start_screen.get_node("start_button").disabled = true
 	game_running = true
-	$Map.start()
+	$Map.start(settings)
 	$Player.spawn()
 	start_screen.hide()
 	hud.get_node("allert_bar").visible = true
