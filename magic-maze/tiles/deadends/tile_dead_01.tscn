@@ -1,0 +1,28 @@
+[gd_scene format=4 uid="uid://dwxxksien6n0d"]
+
+[ext_resource type="PackedScene" uid="uid://v4xkhs7sxdyu" path="res://template_scenes/tile_base.tscn" id="1_dmu4s"]
+[ext_resource type="Script" uid="uid://ck0pyh3r7y4g3" path="res://tiles/exit_down.gd" id="2_ymlkt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mal4c"]
+size = Vector2(128, 128)
+
+[node name="Tile_Dead_01" unique_id=1654189003 instance=ExtResource("1_dmu4s")]
+
+[node name="Base" parent="." index="0" unique_id=1760516155]
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAAABAAAAAQABAAAAAAACAAAAAQABAAAAAAADAAAAAQACAAAAAAADAAEAAQACAAEAAAACAAEAAQABAAEAAAABAAEAAQABAAEAAAAAAAEAAQAAAAEAAAAAAAIAAQAAAAEAAAABAAIAAQABAAEAAAACAAIAAQABAAEAAAADAAIAAQACAAEAAAADAAMAAQACAAIAAAACAAMAAQABAAIAAAABAAMAAwACAAAAADAAAAMAAQAAAAIAAAA=")
+
+[node name="spawn_point" parent="." index="4" unique_id=938332707]
+position = Vector2(192, 448)
+
+[node name="exit_down" type="Area2D" parent="." index="5" unique_id=1436936822]
+position = Vector2(192, 192)
+collision_layer = 16
+collision_mask = 16
+script = ExtResource("2_ymlkt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="exit_down" index="0" unique_id=169347744]
+position = Vector2(0, 384)
+shape = SubResource("RectangleShape2D_mal4c")
+
+[node name="entry_point" type="Marker2D" parent="exit_down" index="1" unique_id=1988213844]
+position = Vector2(0, 256)

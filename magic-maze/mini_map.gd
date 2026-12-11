@@ -28,7 +28,7 @@ func update(cords_vector) -> void:
 	location_vector -= tile_size / 2
 	
 	var outline := ColorRect.new()
-	outline.color = Color.RED
+	outline.color = Color.WHITE
 	outline.position = location_vector - Vector2(outline_size, outline_size)
 	outline.size = tile_size + (Vector2(outline_size, outline_size) * 2)
 	outlines.add_child(outline)

@@ -3,6 +3,7 @@ extends Node2D
 var folder_main = "res://tiles/main/"
 var folder_exits = "res://tiles/exits/"
 var folder_artifacts = "res://tiles/artifacts/"
+var folder_deadends = "res://tiles/deadends/"
 
 var tile_deck = folder_contents(folder_main)
 var cards: Dictionary[Vector2i, Dictionary] = {}
@@ -53,7 +54,21 @@ func start(settings):
 	cards = {}
 	
 	# load in tile data
-	tile_deck = folder_contents(folder_main)
+	var tiles_all = folder_contents(folder_main)
+	# pick tiles at random to put in deck
+	var deck_percent = settings["Cards"]
+	var deck_size = round(deck_percent/100 * tiles_all.size())
+	tiles_all.shuffle()
+	tile_deck = tiles_all.slice(0,deck_size)
+	print("tiles added: ", deck_size)
+	
+	# add dead ends
+	var dead_percent = settings["DeadEnds"]
+	var dead_all = folder_contents(folder_deadends)
+	var dead_size = round(dead_percent/100 * dead_all.size())
+	dead_all.shuffle()
+	tile_deck.append(dead_all.slice(0, dead_size))
+	print("dead ends added: ", dead_size)
 	
 	# pick random exit and artifact tile
 	var exits_deck = folder_contents(folder_exits)

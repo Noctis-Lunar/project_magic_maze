@@ -2,21 +2,21 @@ extends Node2D
 
 const spot_penalty := 5
 const alrt_speed := 1
-const alrt_max := 10
-const escape_time := 120
 
+var alrt_max := 50
+var escape_time := 120
 var guard_allertness := 0
 var escape := false
 var artifact_aquired := false
 var game_running := false
 
 var artifact_ids := ["01", "02", "03", "04"]
-var settings : Dictionary = {"Difficulty": 1, "MiniMap": true, "Cards": 100, "DeadEnds": 100, "Allert": 120, "Escape": 120}
-var dificulties : Dictionary[int, Dictionary] = {
-	1: {"MiniMap": true, "Cards": 50, "DeadEnds": 25, "Allert": 120, "Escape": 120},
-	2: {"MiniMap": true, "Cards": 75, "DeadEnds": 50, "Allert": 120, "Escape": 120},
-	3: {"MiniMap": true, "Cards": 100, "DeadEnds": 100, "Allert": 120, "Escape": 120},
-	4: {"MiniMap": false, "Cards": 100, "DeadEnds": 100, "Allert": 120, "Escape": 120}
+var settings : Dictionary = {"MiniMap": true, "Cards": 100, "DeadEnds": 100, "Allert": 50, "Escape": 120}
+var presets : Dictionary[int, Dictionary] = {
+	1: {"MiniMap": true, "Cards": 50, "DeadEnds": 25, "Allert": 50, "Escape": 120},
+	2: {"MiniMap": true, "Cards": 75, "DeadEnds": 50, "Allert": 45, "Escape": 105},
+	3: {"MiniMap": true, "Cards": 100, "DeadEnds": 100, "Allert": 40, "Escape": 90},
+	4: {"MiniMap": false, "Cards": 100, "DeadEnds": 100, "Allert": 35, "Escape": 75}
 	}
 
 @onready var hud = get_tree().get_first_node_in_group("hud")
@@ -64,7 +64,7 @@ func item_interact(id) -> void:
 
 func minimap_toggle() -> void:
 	var minimap = hud.get_node("MiniMap")
-	if minimap:
+	if minimap and settings["MiniMap"]:
 		minimap.visible = not minimap.visible
 
 ### TIMERS VISIBLE TO PLAYER ###
@@ -129,6 +129,12 @@ func _on_start_button_pressed() -> void:
 # Hide whichever message was displayed
 func _on_display_timer_timeout() -> void:
 	exit_game()
+
+func implement_settings() -> void:
+	alrt_max = settings["Allert"]
+	escape_time = settings["Escape"]
+	timer_settings()
+
 
 ### ALLERT LEVELS ###
 
