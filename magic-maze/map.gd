@@ -232,7 +232,6 @@ func _on_guard_attempt_move() -> void:
 	var guard = curr_card.guard
 	if guard and player:
 		guard.player_on_path = (guard.next_pos == player.global_position)
-	pass
 
 ### ITEM INTERACTIONS ###
 

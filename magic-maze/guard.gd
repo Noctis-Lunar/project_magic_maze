@@ -115,10 +115,13 @@ func snap():
 
 # check if player is on square in front of it
 func spot_player() -> bool:
-	$CharacterBody2D/vision.force_raycast_update()
-	if $CharacterBody2D/vision.is_colliding():
-		print("guard: player spotted")
-		return true
+	var vision = $CharacterBody2D/vision
+	vision.force_raycast_update()
+	if vision.is_colliding():
+		var object = vision.get_collider()
+		if object.name == "Player":
+			print("guard: player spotted")
+			return true
 	return false
 
 func _on_move_timer_timeout() -> void:

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bc2vecacgwdmo" path="res://guard.gd" id="1_30cdx"]
 [ext_resource type="Texture2D" uid="uid://cnnjwn8ktc2wo" path="res://assets/temp_guard.png" id="1_opr0s"]
+[ext_resource type="Texture2D" uid="uid://ckaqvnbykjqc4" path="res://assets/vision_beam.png" id="3_aoykg"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dimjh"]
 size = Vector2(64, 72)
@@ -11,7 +12,6 @@ rotates = false
 script = ExtResource("1_30cdx")
 
 [node name="move_timer" type="Timer" parent="." unique_id=859542792]
-wait_time = 2.0
 autostart = true
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1223305039]
@@ -21,6 +21,11 @@ collision_layer = 4
 scale = Vector2(0.8, 0.8)
 texture = ExtResource("1_opr0s")
 
+[node name="vision_beam" type="Sprite2D" parent="CharacterBody2D/Sprite2D" unique_id=413748736]
+position = Vector2(-2.0000043, -96.87499)
+scale = Vector2(0.9687499, 1.3964845)
+texture = ExtResource("3_aoykg")
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1599244228]
 position = Vector2(-0.5, 0)
 shape = SubResource("RectangleShape2D_dimjh")
@@ -28,6 +33,7 @@ shape = SubResource("RectangleShape2D_dimjh")
 [node name="vision" type="RayCast2D" parent="CharacterBody2D" unique_id=807998735]
 position = Vector2(0, -50)
 target_position = Vector2(0, -50)
+collision_mask = 3
 collide_with_areas = true
 
 [connection signal="timeout" from="move_timer" to="." method="_on_move_timer_timeout"]
