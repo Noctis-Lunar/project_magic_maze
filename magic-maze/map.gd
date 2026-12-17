@@ -55,19 +55,22 @@ func start(settings):
 	
 	# load in tile data
 	var tiles_all = folder_contents(folder_main)
+	# add start tile to deck
+	tile_deck.append(tiles_all.pop_front())
 	# pick tiles at random to put in deck
 	var deck_percent = settings["Cards"]
-	var deck_size = round(deck_percent/100 * tiles_all.size())
+	var deck_size = round(deck_percent/100.0 * (tiles_all.size()+1))-1
+	
 	tiles_all.shuffle()
-	tile_deck = tiles_all.slice(0,deck_size)
+	tile_deck.append_array(tiles_all.slice(0,deck_size))
 	print("tiles added: ", deck_size)
 	
 	# add dead ends
 	var dead_percent = settings["DeadEnds"]
 	var dead_all = folder_contents(folder_deadends)
-	var dead_size = round(dead_percent/100 * dead_all.size())
+	var dead_size = round(dead_percent/100.0 * dead_all.size())
 	dead_all.shuffle()
-	tile_deck.append(dead_all.slice(0, dead_size))
+	tile_deck.append_array(dead_all.slice(0, dead_size))
 	print("dead ends added: ", dead_size)
 	
 	# pick random exit and artifact tile
@@ -193,8 +196,7 @@ func rotate_card(card, input_dir) -> void:
 # Check whether exits should be linked or blocked
 func check_exits():
 	var exits = curr_card.exits
-	for exit in exits:
-		exit = exits[exit]
+	for exit in exits.values():
 		if exit:
 			var exit_dir = _rotate_vect(exit.dir, cards[curr_cords]["rotation"])
 			var neighbour = exit_dir + curr_cords

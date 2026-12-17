@@ -20,7 +20,8 @@ var presets : Dictionary[int, Dictionary] = {
 	}
 
 @onready var hud = get_tree().get_first_node_in_group("hud")
-@onready var start_screen: TextureRect = hud.get_node("start_screen")
+@onready var start_screen: TextureRect = hud.get_node_or_null("start_screen")
+@onready var settings_screen: TextureRect = hud.get_node_or_null("settings_screen")
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -109,15 +110,20 @@ func exit_game() -> void:
 	hud.get_node("allert_bar").value = 0
 	
 	# go back to start screen
-	start_screen.get_node("start_button").disabled = false
+	start_screen.get_node("new_game_button").disabled = false
 	start_screen.show()
 	hud.get_node("allert_bar").hide()
 	hud.get_node("escape_bar").hide()
 	hud.get_node("allarm").hide()
-	
+
+# configure settings for new game
+func _on_new_game_button_pressed() -> void:
+	start_screen.get_node("new_game_button").disabled = true
+	settings_screen.configure_settings(presets)
+
 # Start up the game
 func _on_start_button_pressed() -> void:
-	start_screen.get_node("start_button").disabled = true
+	settings = settings_screen.finalize()
 	game_running = true
 	$Map.start(settings)
 	$Player.spawn()
