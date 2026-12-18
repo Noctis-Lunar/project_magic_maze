@@ -6,16 +6,16 @@ var set_presets = {}
 ### COMMUNICATION WITH GAME
 
 func configure_settings(presets) -> void:
+	$default_settings/presets.clear()
 	$default_button.button_pressed = true
 	show()
+	$default_settings.show()
 	$default_button.disabled = false
 	$custom_button.disabled = false
 	$start_button.disabled = false
 
 	set_presets = presets
 	for key in presets:
-		if key == 1:
-			continue
 		$default_settings/presets.add_item(str(key))
 	
 func finalize() -> Dictionary:

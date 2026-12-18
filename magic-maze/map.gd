@@ -5,7 +5,7 @@ var folder_exits = "res://tiles/exits/"
 var folder_artifacts = "res://tiles/artifacts/"
 var folder_deadends = "res://tiles/deadends/"
 
-var tile_deck = folder_contents(folder_main)
+var tile_deck := []
 var cards: Dictionary[Vector2i, Dictionary] = {}
 var curr_cords := Vector2i.ZERO
 var curr_card: Node2D
@@ -27,7 +27,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	pass
 
-# Load in all tiles
+# Load in all tiles, got the code for this from StackOverflow
 func folder_contents(path):
 	var scene_loads = []
 	
@@ -52,6 +52,7 @@ func start(settings):
 	randomize()
 	curr_cords = Vector2i.ZERO
 	cards = {}
+	tile_deck.clear()
 	
 	# load in tile data
 	var tiles_all = folder_contents(folder_main)

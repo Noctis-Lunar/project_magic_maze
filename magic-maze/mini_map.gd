@@ -50,8 +50,8 @@ func update(cords_vector) -> void:
 	player.add_child(dot)
 	
 func reset():
-	var elements = get_children()
-	for el in elements:
-		for t in el.get_children():
-			el.remove_child(t)
-			t.queue_free()
+	for c in outlines.get_children():
+		c.queue_free()
+	for c in tiles.get_children():
+		c.queue_free()
+			

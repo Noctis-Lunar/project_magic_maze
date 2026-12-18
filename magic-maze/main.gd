@@ -89,6 +89,8 @@ func timer_update() -> void:
 
 # Set off timer for escape
 func allarm() -> void:
+	if escape:
+		return
 	escape = true
 	$allert_timer.stop()
 	$escape_timer.start()
@@ -108,6 +110,7 @@ func exit_game() -> void:
 	escape = false
 	guard_allertness = 0
 	hud.get_node("allert_bar").value = 0
+	hud.get_node("MiniMap").reset()
 	
 	# go back to start screen
 	start_screen.get_node("new_game_button").disabled = false

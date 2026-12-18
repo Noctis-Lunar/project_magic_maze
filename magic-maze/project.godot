@@ -20,6 +20,10 @@ config/icon="res://icon.svg"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor]
+
+movie_writer/movie_file="C:/Users/perna/OneDrive - UvA/programmeren/ProgProject/project_magic_maze/assets/final_screencast_1.avi"
+
 [input]
 
 toggle_minimap={
