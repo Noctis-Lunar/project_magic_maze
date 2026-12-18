@@ -1,0 +1,11 @@
+__DE BELANGRIJKSTE ONDERDELEN__
+
+De belangrijkste delen van mijn code zitten in de map, player, guard en test (was een tijdelijke naam maar heb hem nooit aangepast) scenes. Deze hebben allemaal een bij behorend script onder de zelfde naam (die van test heet main omdat ik het script wel vanaf het begin correct had genoemd). Zonder deze code runt mijn project niet dus deze moetten absoluut bekeken worden. (coincedentally zijn ze ook de langste stukken code). Verder is settings_screen nog een interesant stukje code maar deze is een stuk minder ingewikkeld en minder lang
+
+## De Map
+Ik ben erg trots op mijn map generation. Hoe ik kaarten in laad vanuit mijn filesysteem ben ik erg blij mee omdat het erg makkelijk uit te breiden en aan te passen is waardoor ik veel heb kunnen spelen met de onderdelen van de map. Het enige wat ik wel jammer vind is dat ik een implementatie heb gemaakt voor het toevoegen van dead ends aan het deck van kaarten maar ik heb nooit de tijd gehad om deze kaarten daadwerkelijk te designen dus deze feature word niet echt gebruikt.
+
+## Grote beslissingen
+Er zijn niet veel onderdelen van mijn code die ik anders heb gedaan dan ik in mijn voorstel had bedacht. Er is eigenlijk maar een beslissing die zou kwalificeren als een grote beslissing omdat het een van mijn centrale features is die ik uiteindelijk heb besloten weg te halen.
+Deze feature is turn based movement. Origineel had ik bedacht dat de guards en player omstebeurt zouden gaan bewegen, ik kwam er alleen achter tijdens playtesting dat het hierdoor erg lastig was om de movement van de guard te volgen en er om heen te plannen. Dit zorgde er voor dat ik als speler out of controll voelde wat niet mijn intentie was van dit onderdeel. De periodic guard movement waar ik dit voor vervangen heb speelt naar mijn gevoel ook veel beter dus ik ben blij dat ik deze beslissing heb genomen.
+Een wat minder handig deel hiervan is dat ik voorgaand hiervan mijn code had geschreven op een manier die af hing van het turn based movement systeem waardoor na het weghalen van deze feature veel code deels kapot ging of veel bugs kreeg. Het heeft me redelijk wat tijd gekost om dit te fixen, ondanks dat het aanpassen van het systeem van turn based movement naar periodic movement erg makkelijk was.
